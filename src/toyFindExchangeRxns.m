@@ -1,4 +1,12 @@
 function [exchangeRxnBool, exchangeRxns] = toyFindExchangeRxns(model)
+% Identifies exchange reactions in a metabolic model based on stoichiometry or naming convention.
+%
+% Args:
+%     model (struct): Metabolic model containing fields 'S' (stoichiometric matrix) and 'rxns' (reaction IDs cell array).
+%
+% Returns:
+%     exchangeRxnBool (logical array): Boolean vector flagging exchange reactions.
+%     exchangeRxns (cell array): Identifiers of the exchange reactions.
 
 toyCheckModelFields(model, {'S', 'rxns'});
 

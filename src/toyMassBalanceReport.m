@@ -1,4 +1,11 @@
 function report = toyMassBalanceReport(model, fluxVector, tolerance)
+% Computes the mass balance residual for each metabolite given a flux vector and flags those exceeding a tolerance.
+% Args:
+%   model (struct): Metabolic model with fields 'S' (stoichiometric matrix) and 'mets' (metabolite IDs).
+%   fluxVector (double): Vector of reaction fluxes, one entry per reaction (column of S).
+%   tolerance (double, optional): Threshold for flagging imbalance; defaults to 1e-7.
+% Returns:
+%   report (table): Table with metID, massBalanceResidual, and unbalancedMetBool for each metabolite.
 
 if nargin < 3 || isempty(tolerance)
     tolerance = 1e-7;

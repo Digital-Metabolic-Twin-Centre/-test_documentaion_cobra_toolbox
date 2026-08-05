@@ -1,4 +1,13 @@
 function [modelOut, removedRxnBool] = toyRemoveReaction(model, rxnList)
+% Removes specified reactions from a metabolic model, filtering associated fields accordingly.
+%
+% Args:
+%     model (struct): Metabolic model with fields S, rxns, lb, ub, c (and optionally rxnNames, rules, grRules).
+%     rxnList (char|cell): Reaction ID or cell array of reaction IDs to remove.
+%
+% Returns:
+%     modelOut (struct): Model with specified reactions removed.
+%     removedRxnBool (logical): Logical vector indicating removed reactions.
 
 toyCheckModelFields(model, {'S', 'rxns', 'lb', 'ub', 'c'});
 

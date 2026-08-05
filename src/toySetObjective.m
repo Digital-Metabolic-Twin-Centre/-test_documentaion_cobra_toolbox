@@ -1,4 +1,14 @@
 function modelOut = toySetObjective(model, objectiveRxns, objectiveWeights)
+% TOYSETOBJECTIVE Sets the objective function coefficients for specified reactions in a model.
+%   Zeroes out the existing objective vector and assigns weights to the given reactions.
+%
+%   Args:
+%       model (struct): Model structure containing fields 'rxns' and 'c'.
+%       objectiveRxns (char|cell): Reaction ID or cell array of reaction IDs to set as objective.
+%       objectiveWeights (double, optional): Weight(s) for each objective reaction; defaults to 1 for each.
+%
+%   Returns:
+%       modelOut (struct): Copy of model with updated objective vector 'c'.
 
 toyCheckModelFields(model, {'rxns', 'c'});
 

@@ -1,4 +1,13 @@
 function summary = toyFluxSummary(model, fluxVector, threshold)
+% Summarize reaction flux distribution for a metabolic model, computing activity and magnitude statistics.
+%
+% Args:
+%   model (struct): Metabolic model with field 'rxns' (cell array of reaction IDs).
+%   fluxVector (double): Vector of flux values, one per reaction.
+%   threshold (double, optional): Minimum absolute flux to count as active (default: 1e-9).
+%
+% Returns:
+%   summary (struct): Fields nRxns, nActiveRxns, totalAbsoluteFlux, maxFlux, minFlux, activeRxns.
 
 if nargin < 3 || isempty(threshold)
     threshold = 1e-9;
