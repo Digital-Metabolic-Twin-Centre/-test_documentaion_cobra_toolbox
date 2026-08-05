@@ -1,4 +1,11 @@
 function model = toyBuildModel(modelID)
+% Builds a small toy metabolic model struct for autodoc fixture testing.
+%
+% Args:
+%     modelID (char, optional): Identifier assigned to the model. Defaults to 'toyCobraModel' if omitted or empty.
+%
+% Returns:
+%     model (struct): Toy model containing metabolites, reactions, stoichiometric matrix (S), bounds (lb/ub), objective (c), and gene rules.
 
 if nargin < 1 || isempty(modelID)
     modelID = 'toyCobraModel';

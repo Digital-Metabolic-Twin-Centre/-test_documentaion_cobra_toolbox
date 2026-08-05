@@ -1,4 +1,13 @@
 function [modelOut, knockedOutRxnBool] = toyKnockoutReaction(model, rxnList)
+% Sets lower and upper bounds to zero for reactions matching the given list, effectively knocking them out.
+%
+% Args:
+%   model (struct): Metabolic model with fields 'rxns', 'lb', 'ub'.
+%   rxnList (char|cell): Reaction ID(s) to knock out.
+%
+% Returns:
+%   modelOut (struct): Model with knocked-out reaction bounds set to zero.
+%   knockedOutRxnBool (logical): Vector indicating which reactions were knocked out.
 
 toyCheckModelFields(model, {'rxns', 'lb', 'ub'});
 

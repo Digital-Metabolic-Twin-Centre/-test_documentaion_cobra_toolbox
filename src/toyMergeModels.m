@@ -1,4 +1,13 @@
 function mergedModel = toyMergeModels(modelA, modelB, mergedID)
+% Merges two metabolic model structures into a single combined model with a unified metabolite set and concatenated reactions.
+%
+% Args:
+%     modelA (struct): First metabolic model with fields S, rxns, mets, lb, ub, c.
+%     modelB (struct): Second metabolic model with fields S, rxns, mets, lb, ub, c.
+%     mergedID (char, optional): Identifier for the merged model (default: 'mergedToyModel').
+%
+% Returns:
+%     mergedModel (struct): Combined model with merged mets, concatenated rxns/S/lb/ub/c, and id.
 
 if nargin < 3 || isempty(mergedID)
     mergedID = 'mergedToyModel';
